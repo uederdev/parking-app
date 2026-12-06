@@ -1,0 +1,1 @@
+alter table usuarios rename update_at TO updated_at;
