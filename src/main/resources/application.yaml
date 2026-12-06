@@ -25,3 +25,13 @@ spring:
   web:
     locale: pt_BR
 
+springdoc:
+  api-docs:
+    enabled: true
+    path: /docs-park
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+  packages-to-scan:
+    - br.com.techagro.parking.controller

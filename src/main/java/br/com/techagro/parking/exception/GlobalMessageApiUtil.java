@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
@@ -16,6 +17,16 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 public class GlobalMessageApiUtil {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalMessageApiUtil.class);
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<MessageApi> handleMethodArgumentNotValidException(
+            MethodArgumentNotValidException ex, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        MessageApi messageApi = new MessageApi(
+                request, ex.getBindingResult(), "Erro ao validar dados.", status);
+        log.error(ex.getMessage());
+        return ResponseEntity.status(status).body(messageApi);
+    }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<MessageApi> handleHttpMessageNotReadableException(
