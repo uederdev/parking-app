@@ -6,23 +6,26 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Schema(description = "Detalhes de uma resposta de erro")
-public class MessageApi {
+public class MessageApi implements Serializable {
 
     @Schema(description = "Descrição do erro", example = "Usuário não encontrado")
     private String message;
     @Schema(description = "Código HTTP", example = "404")
-    private Integer codeError;
+    private Integer status;
     @Schema(description = "Descrição do código HTTP", example = "Not Found")
     private String messageError;
     @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
@@ -37,7 +40,7 @@ public class MessageApi {
 
     public MessageApi(HttpServletRequest request, BindingResult result, String message, HttpStatus status) {
         this.message = message;
-        this.codeError = status.value();
+        this.status = status.value();
         this.messageError = status.getReasonPhrase();
         this.timestamp = LocalDateTime.now();
         this.path = request.getRequestURI();
@@ -47,7 +50,7 @@ public class MessageApi {
 
     public MessageApi(HttpServletRequest request, String message, HttpStatus status) {
         this.message = message;
-        this.codeError = status.value();
+        this.status = status.value();
         this.messageError = status.getReasonPhrase();
         this.timestamp = LocalDateTime.now();
         this.path = request.getRequestURI();
